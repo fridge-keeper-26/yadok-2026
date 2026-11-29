@@ -69,3 +69,37 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  notify-failure:
+    needs: [check, build, deploy]
+    # 앞 단계(check · build · deploy) 중 하나라도 실패했을 때만 돈다. PR 실행은 제외(병합 전 시험 빨강까지 이슈로 만들지 않기 위해).
+    if: ${{ failure() && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write                                # 이 단계에만 이슈 쓰기 권한을 더한다
+    steps:
+      - name: 실패 이슈 열기
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+          CHECK: ${{ needs.check.result }}
+          BUILD: ${{ needs.build.result }}
+          DEPLOY: ${{ needs.deploy.result }}
+        run: |
+          DAY=$(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')
+          {
+            echo "자동으로 열린 이슈입니다 (check-deploy 워크플로)."
+            echo ""
+            echo "- 실행 링크: $RUN_URL"
+            echo "- 실행 계기: $EVENT / 브랜치: $REF / 커밋: ${SHA:0:7}"
+            echo "- 단계 결과: check=$CHECK · build=$BUILD · deploy=$DEPLOY"
+            echo ""
+            echo "닫을 때 세 줄을 남깁니다: 무엇이 깨졌나 · 언제 알았나(메일 시각) · 무엇으로 되돌렸나(되돌림 커밋 링크) · 깨져 있던 시간 n분"
+          } > body.md
+          gh issue create --repo "$REPO" --label bug \
+            --title "[자동] 실행 실패 — $DAY · $RUN_URL" \
+            --body-file body.md
+     
