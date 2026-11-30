@@ -152,7 +152,7 @@ function processRecords(records, baseDate) {
   // 보기 조건(RULES 5번): 중복에서 남긴 줄에만 적용한다(남긴 줄이 밖이면 그 건은 「보기 조건 밖」)
   const kept = candidates.filter((r) => !dropped.has(r));
   for (const r of kept) {
-    if (r.exp <= from || r.exp > to) outOfView.push({ row: r, reason: '보기 조건 밖' });
+    if (r.exp < from || r.exp > to) outOfView.push({ row: r, reason: '보기 조건 밖' });
   }
   const outSet = new Set(outOfView.map((o) => o.row));
   const shown = kept.filter((r) => !outSet.has(r)).sort(compareRows);
