@@ -60,6 +60,3 @@
 
 ## 증거 길잡이
 요구 이슈(회차 1) / 대표 PR / 검사(Actions) / Sprint 이슈와 LEARNING-LOG / Release / 인계 기록(HANDOVER)
-
-4. Issues → New issue → 「Sprint 계획·회고」로 Sprint 1 이슈를 엽니다.
-이슈 양식(Issue forms)이 보이지 않으면 GitHub 화면이 바뀐 것일 수 있습니다. 빈 이슈에 양식의 칸 이름을 그대로 적어도 됩니다.
