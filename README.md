@@ -20,7 +20,7 @@
 (확인 필요: 아래 순서는 아직 다른 계정에서 실제로 해 보지 않았다. 같은 조 분이 막힌 곳을 이슈로 남기면 고친다.)
 1. 이 저장소 오른쪽 위 **Fork**를 눌러 내 계정으로 복사한다.
 2. 내 저장소 → **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 고른다.
-3. 내 저장소 **Actions 탭**을 연다. 워크플로가 꺼져 있다는 안내가 보이면 켜기 버튼을 눌러 켠다(fork한 저장소는 처음에 꺼져 있다).
+3. 내 저장소 **Actions 탭**을 연다. fork한 저장소는 워크플로가 꺼져 있어 영어 안내와 함께 초록 버튼 **I understand my workflows, go ahead and enable them**이 보인다. 이 버튼을 누른다.
 4. 왼쪽 목록에서 **check-deploy** → **Run workflow**(브랜치 main)를 누른다.
 5. 2~3분 뒤 `https://<내 계정>.github.io/<저장소 이름>/`를 연다. 맨 아래에 「마지막 갱신 … · 검사 10/10 통과 · 판 …」이 보이면 성공이다.
 6. 매일 예약 실행은 fork에서 따로 켜야 한다. Actions 탭에서 check-deploy가 Enabled인지 보고, 첫 예약 실행이 도는 시각(아래 ③)을 기다려 확인한다. (확인 필요)
