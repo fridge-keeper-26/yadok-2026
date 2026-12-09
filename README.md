@@ -23,7 +23,7 @@
 3. 내 저장소 **Actions 탭**을 연다. fork한 저장소는 워크플로가 꺼져 있어 영어 안내와 함께 초록 버튼 **I understand my workflows, go ahead and enable them**이 보인다. 이 버튼을 누른다. 그래도 왼쪽 목록의 **check-deploy**가 꺼진 채(disabled)이면, check-deploy를 눌러 나오는 **Enable workflow**를 한 번 더 누른다. 이 단계를 빼면 4번의 Run workflow가 보이지 않는다.
 4. 왼쪽 목록에서 **check-deploy** → **Run workflow**(브랜치 main)를 누른다.
 5. 2~3분 뒤 `https://<내 계정>.github.io/<저장소 이름>/`를 연다. 맨 아래에 「마지막 갱신 … · 검사 10/10 통과 · 판 …」이 보이면 성공이다.
-6. 매일 예약 실행은 fork에서 따로 켜야 한다. Actions 탭에서 check-deploy가 Enabled인지 보고, 첫 예약 실행이 도는 시각(아래 ③)을 기다려 확인한다. (확인 필요)
+6. 매일 예약 실행은 fork에서 따로 켤 필요가 없다. Actions 탭에서 check-deploy가 Enabled인지만 확인하면 첫 예약 실행이 알아서 돈다(다른 사람의 fork에서 확인함). 도는 시각은 설정(07:17)보다 몇 시간 늦을 수 있다(아래 ③).
 7. 실패 알림 이슈(③)는 내 저장소에서 Issues 기능이 켜져 있어야 열린다. fork한 저장소는 Issues가 꺼진 채로 만들어지므로 Settings → General → Features에서 Issues를 켠다. `bug` 라벨은 fork에 처음부터 있어서 따로 만들 필요가 없다. 켠 뒤 일부러 빨강을 만들면 자동 이슈가 열리는 것까지 12/7에 같은 조 분이 확인했다.
 
 ## ③ 무엇이 언제 자동으로 도는가
